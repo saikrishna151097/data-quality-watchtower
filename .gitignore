@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+
+# Generated at runtime — reproducible so not committed
+watchtower.db
+logs/pipeline.log
+data/raw/*.csv
+data/raw/*.json
+reports/quality_report.html
+
+# Keep directory stubs
+!data/raw/.gitkeep
+!data/clean/.gitkeep
+!data/quarantine/.gitkeep
+!logs/.gitkeep
+!reports/.gitkeep

@@ -1,0 +1,30 @@
+# ─────────────────────────────────────────────────────────────
+# docker-compose.yml — Data Quality Watchtower
+# Run everything:  docker compose up --build
+# Run tests only:  docker compose run tests
+# ─────────────────────────────────────────────────────────────
+version: "3.9"
+
+services:
+
+  pipeline:
+    build: .
+    container_name: watchtower_pipeline
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+      - ./watchtower.db:/app/watchtower.db
+    command: python -m src.pipeline
+    restart: "no"
+
+  tests:
+    build: .
+    container_name: watchtower_tests
+    environment:
+      - PYTHONPATH=/app
+    command: pytest tests/ -v --tb=short
+    profiles: ["test"]
